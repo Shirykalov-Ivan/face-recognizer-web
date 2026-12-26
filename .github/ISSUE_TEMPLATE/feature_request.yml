@@ -1,0 +1,27 @@
+name: Предложение
+description: Предложить улучшение рабочего процесса
+title: "[Идея] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Используйте вымышленные примеры. Не добавляйте фотографии людей и данные сотрудников.
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Какую задачу нужно решить
+      description: Опишите роль пользователя и затруднение в текущей версии.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Как должен выглядеть результат
+      description: По чему можно будет понять, что задача решена?
+    validations:
+      required: true
+  - type: textarea
+    id: access
+    attributes:
+      label: Как изменится доступ к данным
+      description: Кому можно будет просматривать, изменять и скачивать материалы?

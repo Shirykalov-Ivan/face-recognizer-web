@@ -1,0 +1,26 @@
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg16
+    environment:
+      POSTGRES_DB: archive_test
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -h 127.0.0.1 -U postgres -d archive_test"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  test:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    environment:
+      SECRET_KEY: ${SECRET_KEY:?}
+      POSTGRES_USER: postgres
+      MEDIA_ROOT: /private
+      DELETIONS: /journal/deletions.jsonl
+      POSTGRES_DB: archive_test
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      INTEGRATION: '1'
+      CONCURRENT_TESTS: '1'
+    volumes: ["./models:/app/models:ro"]
+    command: ["sh","-ec","python manage.py migrate --noinput && python -m unittest discover -s tests -v && python benchmark.py"]
+  client:
+    build: {context: ./frontend, target: build}

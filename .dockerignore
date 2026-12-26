@@ -1,0 +1,17 @@
+*
+!backend/
+!backend/**
+!manifest.sha256
+**/__pycache__/
+**/*.pyc
+**/.env*
+**/*.pem
+**/*.key
+**/private/
+**/media/
+**/uploads/
+**/backups/
+**/*.dump
+**/*.sqlite*
+**/*.log
+**/*.jsonl

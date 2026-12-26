@@ -1,0 +1,13 @@
+{
+  "synthetic_photos": 100,
+  "synthetic_resolution": "800x600",
+  "fake_provider": true,
+  "import_seconds": 1.924,
+  "images_per_minute": 3117.9,
+  "worker_seconds": 5.011,
+  "one_assignment_seconds": 0.037,
+  "pages": 50,
+  "page_size": 40,
+  "collection_p95_ms": 6.777,
+  "max_rss_kib": 73632
+}

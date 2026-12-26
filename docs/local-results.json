@@ -1,0 +1,41 @@
+{
+  "started": "2026-12-26T21:25:39+05:00",
+  "exit_code": 0,
+  "backend": 18,
+  "frontend": 2,
+  "playwright": 2,
+  "synthetic": {
+    "synthetic_photos": 100,
+    "synthetic_resolution": "800x600",
+    "fake_provider": true,
+    "import_seconds": 3.981,
+    "images_per_minute": 1507.3,
+    "worker_seconds": 9.978,
+    "one_assignment_seconds": 0.102,
+    "pages": 50,
+    "page_size": 40,
+    "collection_p95_ms": 19.952,
+    "max_rss_kib": 63504
+  },
+  "catalog": {
+    "photos": 50000,
+    "employees": 1000,
+    "events": 100,
+    "page_size": 40,
+    "reads_per_case": 20,
+    "ms": {
+      "gallery": {
+        "median": 10.32,
+        "p95": 10.69
+      },
+      "employees": {
+        "median": 1.22,
+        "p95": 1.85
+      },
+      "event": {
+        "median": 10.69,
+        "p95": 12.53
+      }
+    }
+  }
+}

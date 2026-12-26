@@ -1,0 +1,9 @@
+{
+  "model": "yunet-2023mar+sface-2021dec/align-v1",
+  "validated": false,
+  "group": 0.44,
+  "separation": 0.06,
+  "control": 0.34,
+  "name": 0.55,
+  "margin": 0.08
+}

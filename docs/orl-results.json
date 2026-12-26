@@ -1,0 +1,61 @@
+{
+  "model": "yunet-2023mar+sface-2021dec/align-v1",
+  "opencv": "4.14.0",
+  "total": 400,
+  "usable": 400,
+  "seconds": 25.248,
+  "max_rss_kib": 163336,
+  "defaults": {
+    "group": 0.56,
+    "separation": 0.06,
+    "control": 0.44,
+    "name": 0.6,
+    "margin": 0.08,
+    "calibrated": false
+  },
+  "default_grouping_held_out": {
+    "grouped": 160,
+    "pairs_true": 537,
+    "pairs_false": 0,
+    "pairs_missed": 23,
+    "groups": 22
+  },
+  "experimental": {
+    "group": 0.44,
+    "separation": 0.06,
+    "control": 0.33999999999999997,
+    "name": 0.55,
+    "margin": 0.08,
+    "calibrated": true
+  },
+  "development": {
+    "references": 20,
+    "known": 80,
+    "correct": 80,
+    "wrong": 0,
+    "missing": 0,
+    "unknown": 80,
+    "false": 0,
+    "unknown_no_candidate": 80,
+    "grouped": 160,
+    "pairs_true": 560,
+    "pairs_false": 0,
+    "pairs_missed": 0,
+    "groups": 20
+  },
+  "held_out": {
+    "references": 20,
+    "known": 80,
+    "correct": 80,
+    "wrong": 0,
+    "missing": 0,
+    "unknown": 80,
+    "false": 0,
+    "unknown_no_candidate": 80,
+    "grouped": 160,
+    "pairs_true": 560,
+    "pairs_false": 0,
+    "pairs_missed": 0,
+    "groups": 20
+  }
+}
