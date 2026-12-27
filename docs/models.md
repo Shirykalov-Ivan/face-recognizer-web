@@ -24,7 +24,7 @@ sha256sum -c manifest.sha256 && docker compose restart worker
 
 ## Как проверить распознавание
 
-Для проверки одного разрешённого изображения выполните команду из корня проекта после [установки зависимостей](../CONTRIBUTING.md).
+Для проверки одного разрешённого изображения установите зависимости из корня проекта командой [`bash ops/prepare.sh`](../ops/prepare.sh), затем выполните команду ниже.
 
 ```bash
 .venv/bin/python backend/evaluate.py /path/to/authorized-portrait.jpg
@@ -36,4 +36,4 @@ sha256sum -c manifest.sha256 && docker compose restart worker
 gzip -dc /path/to/att_faces.tar.Z | OPENBLAS_NUM_THREADS=1 .venv/bin/python backend/evaluate.py
 ```
 
-[Результаты эксперимента](verification.md) приведены отдельно для штатной группировки и экспериментальных порогов. До включения именных предложений оцените ошибки на отдельных съёмках вашей организации.
+[Результаты эксперимента](orl-results.json) приведены отдельно для штатной группировки и экспериментальных порогов. До включения именных предложений оцените ошибки на отдельных съёмках вашей организации.
