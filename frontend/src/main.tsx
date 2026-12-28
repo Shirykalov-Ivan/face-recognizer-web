@@ -20,7 +20,7 @@ import {
 import { Review } from "./review";
 import { People, Viewer, Gallery } from "./people";
 import { Uploads } from "./import";
-import { History, Settings } from "./admin";
+import { History, Settings, StoragePanel } from "./admin";
 import "./style.css";
 
 type Account = { username: string | null; admin: boolean };
@@ -31,6 +31,7 @@ const pages: Record<string, string> = {
   upload: "Загрузка",
   history: "История",
   settings: "Настройки",
+  storage: "Хранилище",
 };
 function Login() {
   const [error, set] = useState(""),
@@ -49,7 +50,6 @@ function Login() {
           <i />
           <i />
         </div>
-        <div className="legend">КОРПОРАТИВНЫЙ ФОТОАРХИВ</div>
       </div>
       <div className="welcome">
         <form
@@ -309,9 +309,11 @@ function Workspace({
           <div className="links">
             {Object.entries(pages)
               .filter(([k]) =>
-                reader
-                  ? k === "people"
-                  : k !== "settings" || archive.role === "manager",
+                k === "storage"
+                  ? account.admin
+                  : reader
+                    ? k === "people"
+                    : k !== "settings" || archive.role === "manager",
               )
               .map(([k, v]) => (
                 <button
@@ -339,15 +341,17 @@ function Workspace({
         <main>
           <div className="heading">
             <h1>{pages[page]}</h1>
-            {!reader && page !== "upload" && (
+            {!reader && page !== "upload" && page !== "storage" && (
               <button className="primary" onClick={() => go("upload")}>
                 <Icon name="upload" />
                 Загрузить фото
               </button>
             )}
           </div>
-          {!reader && <Status />}
-          {page === "frame" ? (
+          {!reader && page !== "storage" && <Status />}
+          {page === "storage" && account.admin ? (
+            <StoragePanel />
+          ) : page === "frame" ? (
             <Review id={id} back={() => group(undefined)} />
           ) : page === "photo" ? (
             <Gallery />
@@ -416,6 +420,7 @@ function App() {
         <Workspace
           key={JSON.stringify([
             account.username,
+            account.admin,
             archive.id,
             archive.role,
             archive.original,
@@ -445,6 +450,7 @@ function App() {
           )}
           <ChangePassword />
           <button onClick={logout}>Выйти</button>
+          {account.admin && <StoragePanel />}
         </Empty>
       )}
       {adding && (

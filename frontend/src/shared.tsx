@@ -278,6 +278,7 @@ const paths: Record<string, string> = {
   people:
     "M9 4a4 4 0 1 1-.01 0 M2 21V19Q2 15 9 15T16 19V21 M16 4Q22 8 16 12 M18 15Q22 16 22 21",
   history: "M3 11a9 9 0 1 1 2 7 M3 5V11H9 M12 7V12L16 14",
+  storage: "M3 14L6 4H18L21 14V20H3Z M3 14H21 M6 17H7 M10 17H11",
   settings:
     "M3 6H8 M12 6H21 M3 17H13 M17 17H21 M10 4a2 2 0 1 0 .01 0 M15 15a2 2 0 1 0 .01 0",
   upload: "M4 16V19Q4 21 6 21H18Q20 21 20 19V16 M12 16V3L7 8 M12 3L17 8",
@@ -311,7 +312,7 @@ export function Brand() {
   return (
     <div className="brand">
       <Icon name="logo" />
-      Фокус
+      <span>Автоматический фотоархив</span>
     </div>
   );
 }

@@ -48,6 +48,7 @@ backend/tests/test_api.py
 backend/tests/test_concurrency.py
 backend/tests/test_pipeline.py
 backend/tests/test_recognition.py
+backend/tests/test_storage.py
 compose.test.yaml
 compose.yaml
 config/thresholds.example.json
@@ -88,6 +89,7 @@ ops/cache-client.py
 ops/check-local.sh
 ops/init-db.sh
 ops/init.sh
+ops/move-media.sh
 ops/offline-build.sh
 ops/prepare.sh
 ops/release-files.txt

@@ -159,6 +159,67 @@
         }
       }
     },
+    "/api/v1/storage": {
+      "get": {
+        "operationId": "get_storage",
+        "summary": "storage · admin",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Размер диска, занято и доступно приложению в байтах",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "total_bytes",
+                    "used_bytes",
+                    "free_bytes",
+                    "mount"
+                  ],
+                  "properties": {
+                    "total_bytes": {
+                      "type": "integer",
+                      "format": "int64",
+                      "minimum": 0
+                    },
+                    "used_bytes": {
+                      "type": "integer",
+                      "format": "int64",
+                      "minimum": 0
+                    },
+                    "free_bytes": {
+                      "type": "integer",
+                      "format": "int64",
+                      "minimum": 0
+                    },
+                    "mount": {
+                      "type": "string",
+                      "enum": [
+                        "volume",
+                        "bind"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Нет прав"
+          },
+          "404": {
+            "description": "Объект не найден"
+          },
+          "409": {
+            "description": "Конфликт версий или ключа"
+          },
+          "503": {
+            "description": "Диск недоступен"
+          }
+        }
+      }
+    },
     "/api/v1/archives": {
       "get": {
         "operationId": "get_archives",

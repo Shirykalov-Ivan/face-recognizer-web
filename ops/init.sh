@@ -14,3 +14,15 @@ if [[ ! -e certs/key.pem && ! -e certs/fullchain.pem ]]; then
    -keyout certs/key.pem -out certs/fullchain.pem
 fi
 docker compose config --quiet
+media=$(docker compose config --environment | sed -n 's/^MEDIA_PATH=//p')
+if [[ -n $media ]]; then
+  if [[ $media != /* || ! -d $media || $media == *:* || $media == *$'\n'* ]]; then
+    echo 'MEDIA_PATH должен указывать на существующий каталог по абсолютному пути.' >&2
+    exit 1
+  fi
+  path=$(realpath -e -- "$media")
+  if [[ $path == / || $path == "$PWD" || $path == "$PWD/"* ]]; then
+    echo 'Выберите отдельный каталог для фото вне дерева проекта.' >&2
+    exit 1
+  fi
+fi

@@ -198,11 +198,12 @@ fieldset {
   min-width: 0;
 }
 .brand {
-  font-size: 28px;
+  font-size: clamp(20px, 5vw, 24px);
   font-weight: 750;
   gap: 11px;
 }
 .brand svg {
+  flex: none;
   height: 34px;
   width: 34px;
   color: #aca7ff;
@@ -222,7 +223,10 @@ nav {
   overflow: auto;
 }
 nav .brand {
-  margin: 0 12px 34px;
+  margin: 0 4px 30px;
+  gap: 9px;
+  font-size: 17px;
+  line-height: 1.15;
 }
 nav button,
 nav select {
@@ -399,6 +403,19 @@ main {
 progress {
   width: 100%;
   accent-color: var(--brand);
+}
+.storage {
+  width: min(100%, 760px);
+  text-align: left;
+}
+.usage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 16px;
+}
+.usage strong {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
 }
 .grid {
   display: grid;
@@ -620,15 +637,11 @@ dialog.wide {
     #ffb18e 74%
   );
 }
-.poster .brand,
-.legend {
-  position: absolute;
-  left: 9%;
-  z-index: 2;
-}
 .poster .brand {
-  top: 7%;
-  font-size: 33px;
+  position: absolute;
+  inset: 7% 9% auto;
+  z-index: 2;
+  font-size: clamp(24px, 2.5vw, 33px);
 }
 .poster .brand svg {
   color: white;
@@ -718,11 +731,6 @@ dialog.wide {
   bottom: 0;
   transform: rotate(270deg);
 }
-.legend {
-  bottom: 7%;
-  font-size: 12px;
-  letter-spacing: 0.18em;
-}
 .welcome {
   align-items: center;
   justify-content: center;
@@ -757,6 +765,15 @@ dialog.wide {
   .layout {
     grid-template-columns: 205px minmax(0, 1fr);
   }
+  nav .brand {
+    margin-inline: 0;
+    font-size: 15px;
+    gap: 7px;
+  }
+  nav .brand svg {
+    width: 28px;
+    height: 28px;
+  }
   .grid {
     gap: 10px;
   }
@@ -777,7 +794,6 @@ dialog.wide {
     height: 22vh;
   }
   .poster .brand,
-  .legend,
   .brackets {
     display: none;
   }
@@ -796,12 +812,8 @@ dialog.wide {
     gap: 8px;
   }
   nav .brand {
-    font-size: 20px;
+    max-width: 180px;
     margin: 0;
-    gap: 4px;
-  }
-  nav .brand svg {
-    width: 26px;
   }
   .switch {
     margin: 0;
@@ -863,5 +875,17 @@ dialog.wide {
   }
   .drop .row {
     justify-content: center;
+  }
+}
+@media (max-width: 480px) {
+  nav {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .switch {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .links {
+    grid-row: 3;
   }
 }

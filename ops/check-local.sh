@@ -124,7 +124,8 @@ python backend/manage.py verify_storage
 "$bin/pg_dump" --no-owner --no-acl -Fc "$POSTGRES_DB" > "$work/test.dump"
 newdb restored_test
 "$bin/pg_restore" --exit-on-error --no-comments --no-owner --no-acl --role=archive_app -U postgres -d restored_test < "$work/test.dump"
-cp -a "$MEDIA_ROOT" "$work/restored"
+mkdir "$work/restored"
+python backend/manage.py verify_storage --copy-to "$work/restored"
 export POSTGRES_DB=restored_test MEDIA_ROOT="$work/restored"
 python backend/manage.py verify_storage
 signed=$("$bin/psql" -XAt -d restored_test -c "SELECT count(*) FROM faces WHERE employee_id IS NOT NULL")

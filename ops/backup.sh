@@ -2,6 +2,8 @@
 # Выполнять из корня проекта в согласованное окно обслуживания.
 set -euo pipefail
 umask 077
+exec 9<.
+flock -n 9 || { echo "Другая операция обслуживания уже выполняется." >&2; exit 1; }
 : "${BACKUP_KEY_FILE:?Укажите отдельный файл с паролем}"
 test -s "$BACKUP_KEY_FILE"
 command -v gpg >/dev/null

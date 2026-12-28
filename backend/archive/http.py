@@ -1,3 +1,6 @@
+import os
+from shutil import disk_usage
+
 import psycopg
 from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
 from django.contrib.auth.forms import PasswordChangeForm
@@ -99,6 +102,23 @@ class PasswordChange(Base):
         user = form.save()
         update_session_auth_hash(r, user)
         return Response({"ok": True, "csrf": get_token(r)})
+
+
+class StorageStatus(Base):
+    def get(self, r):
+        require(r.user.is_superuser, "Только администратор", 403)
+        try:
+            usage = disk_usage(store.root)
+        except OSError:
+            raise Problem(503, "Не удалось получить сведения о диске хранилища")
+        return Response(
+            {
+                "total_bytes": usage.total,
+                "used_bytes": usage.used,
+                "free_bytes": usage.free,
+                "mount": "bind" if os.getenv("MEDIA_BIND", "1") else "volume",
+            }
+        )
 
 
 class Archives(Base):

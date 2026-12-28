@@ -30,7 +30,7 @@ export function Uploads() {
     base = root(archive.id);
   const events = usePages("/events"),
     batches = usePages("/imports");
-  const last = "focus-batch-" + username + "-" + archive.id;
+  const last = `import-batch:${username}:${archive.id}`;
   const [event, pick] = useState(0),
     [batch, show] = useState(Number(sessionStorage.getItem(last)));
   const [files, queue] = useState<Upload[]>([]),

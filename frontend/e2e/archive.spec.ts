@@ -70,6 +70,12 @@ test("От импорта до опубликованной подборки", a
   await expect(page.locator(".rect")).toHaveCount(1);
   await expect(page.locator(".canvas img")).toBeVisible();
   await expect(page.getByText("Скачать оригинал")).toHaveCount(0);
+  await page.getByRole("button", { name: "Закрыть" }).click();
+  await page.getByRole("button", { name: "Хранилище" }).click();
+  await expect(page.getByText("Доступно приложению")).toBeVisible();
+  await expect(
+    page.getByRole("progressbar", { name: "Занято на диске" }),
+  ).toBeVisible();
 });
 
 test("Смена пароля и повторный вход", async ({ page }) => {
@@ -86,6 +92,9 @@ test("Смена пароля и повторный вход", async ({ page }) 
     await page.getByLabel("Пароль").fill(value);
     await page.getByRole("button", { name: "Войти" }).click();
     await expect(page.getByText("Нет доступных архивов")).toBeVisible();
+    await expect(
+      page.getByRole("region", { name: "Диск фотоархива" }),
+    ).toHaveCount(0);
   }
   await login(password);
   await page.getByRole("button", { name: "Сменить пароль" }).click();

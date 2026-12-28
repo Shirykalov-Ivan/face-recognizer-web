@@ -22,6 +22,7 @@ def schema():
     for route, op, methods, roles in [
         ("session", "session", "GET POST DELETE", "public public user"),
         ("session/password", "password", "POST", "user"),
+        ("storage", "storage", "GET", "admin"),
         ("archives", "archives", "GET POST", "user admin"),
     ] + [
         ("archives/{archive_id}/" + p.replace("<int:i>", "{id}"), *rest)
@@ -91,6 +92,25 @@ def schema():
             }
             if role == "public":
                 operation["security"] = []
+            if op == "storage":
+                properties = {
+                    name: {"type": "integer", "format": "int64", "minimum": 0}
+                    for name in ("total_bytes", "used_bytes", "free_bytes")
+                }
+                properties["mount"] = {"type": "string", "enum": ["volume", "bind"]}
+                operation["responses"]["200"] = {
+                    "description": "Размер диска, занято и доступно приложению в байтах",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": list(properties),
+                                "properties": properties,
+                            }
+                        }
+                    },
+                }
+                operation["responses"]["503"] = {"description": "Диск недоступен"}
             if op == "items":
                 operation["requestBody"] = {
                     "required": True,

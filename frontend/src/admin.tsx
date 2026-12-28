@@ -1,4 +1,6 @@
+import { useQuery } from "@tanstack/react-query";
 import {
+  call,
   useScreen,
   useAction,
   usePages,
@@ -9,6 +11,84 @@ import {
   ErrorBox,
   Empty,
 } from "./shared";
+
+type Usage = {
+  total_bytes: number;
+  used_bytes: number;
+  free_bytes: number;
+  mount: "bind" | "volume";
+};
+
+function bytes(value: number) {
+  const units = ["Б", "КиБ", "МиБ", "ГиБ", "ТиБ", "ПиБ"];
+  let unit = 0;
+  while (value >= 1024 && unit < units.length - 1) {
+    value /= 1024;
+    unit++;
+  }
+  return (
+    value.toLocaleString("ru-RU", { maximumFractionDigits: 1 }) +
+    " " +
+    units[unit]
+  );
+}
+
+export function StoragePanel() {
+  const { data, error, refetch, isFetching } = useQuery({
+    queryKey: ["/storage"],
+    queryFn: () => call<Usage>("/storage"),
+    refetchInterval: 60000,
+    refetchOnWindowFocus: true,
+  });
+  const reserved = data
+    ? data.total_bytes - data.used_bytes - data.free_bytes
+    : 0;
+  return (
+    <section className="panel stack storage" aria-label="Диск фотоархива">
+      <div className="row between">
+        <h3>Диск фотоархива</h3>
+        <button disabled={isFetching} onClick={() => void refetch()}>
+          {isFetching ? "Обновляем…" : "Обновить"}
+        </button>
+      </div>
+      {error ? (
+        <ErrorBox error={error} />
+      ) : data ? (
+        <>
+          <div className="usage">
+            <div>
+              <small>Занято на диске</small>
+              <strong>{bytes(data.used_bytes)}</strong>
+            </div>
+            <div>
+              <small>Доступно приложению</small>
+              <strong>{bytes(data.free_bytes)}</strong>
+            </div>
+            <div>
+              <small>Всего</small>
+              <strong>{bytes(data.total_bytes)}</strong>
+            </div>
+          </div>
+          <progress
+            aria-label="Занято на диске"
+            value={data.used_bytes}
+            max={data.total_bytes || 1}
+          />
+          <small>
+            {data.mount === "bind" ? "Папка на сервере" : "Том Docker media"} ·
+            Общее хранилище всех архивов. Учтены все файлы на диске, включая
+            данные других приложений.
+            {reserved > 0 &&
+              " Зарезервировано системой " + bytes(reserved) + "."}
+          </small>
+        </>
+      ) : (
+        <small>Проверяем свободное место…</small>
+      )}
+    </section>
+  );
+}
+
 const actions: Record<string, string> = {
   event: "Создание мероприятия",
   import: "Создание пакета импорта",

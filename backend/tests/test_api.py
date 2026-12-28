@@ -35,6 +35,7 @@ class PublicTests(unittest.TestCase):
         )
         for path in (
             "archives",
+            "storage",
             "archives/1/groups",
             "archives/3/photos/1/preview",
             "archives/1/status",

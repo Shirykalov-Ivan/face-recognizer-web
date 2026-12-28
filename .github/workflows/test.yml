@@ -90,6 +90,23 @@ jobs:
           docker compose exec -T -e ACCOUNT_PASSWORD api python manage.py create_account qa-password
           npm --prefix frontend run e2e
           docker compose exec -T api python manage.py verify_storage
+      - name: Проверить перенос фотографий и сохранение подписей
+        run: |
+          dest=$(mktemp -d "$RUNNER_TEMP/archive-media.XXXXXXXX")
+          sudo chown 12000:12000 "$dest"
+          assignments() {
+            docker compose exec -T db psql -XAt -U postgres archive -c \
+              'SELECT id, photo_id, employee_id, crop FROM faces WHERE employee_id IS NOT NULL ORDER BY id'
+          }
+          before=$(assignments)
+          test -n "$before"
+          bash ops/move-media.sh "$dest"
+          test "$(assignments)" = "$before"
+          for service in api worker; do
+            test "$(docker compose exec -T "$service" printenv MEDIA_BIND)" = 1
+          done
+          docker compose exec -T api python manage.py verify_storage
+          curl --retry 30 --retry-all-errors --retry-delay 2 -kfsS "$WEB_URL/api/v1/session" -o /dev/null
       - name: Остановить временную установку
         if: always() && hashFiles('.env') != ''
         run: docker compose down
